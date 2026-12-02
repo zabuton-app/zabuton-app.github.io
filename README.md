@@ -11,12 +11,16 @@ site (`/meguri/`, `/kizami/`, …), GitHub repository, and latest release.
 - `index.html` — the whole page: markup, styles, and a small script that
   fetches each app's latest release tag from the GitHub API
 - `assets/` — the zabuton brand image, app icons (copied from each
-  app's `docs/assets/icon.png`), and the mascot (`mascot-idle.gif` and
-  `mascot-idle.png`, copied from `pixel/gif/idle.gif` and
-  `pixel/png/idle-1.png` in the
-  [mascot](https://github.com/zabuton-app/mascot) repository), and a voxel 3D model of the
-  pixel-art mascot (`mascot-3d-pixel.glb`), shown at the top of the page with
-  [`<model-viewer>`](https://modelviewer.dev/) loaded from jsDelivr
+  app's `docs/assets/icon.png`), and the mascot, copied from the
+  [mascot](https://github.com/zabuton-app/mascot) repository:
+  - `mascot-idle.gif` and `mascot-idle.png`, from `pixel/gif/idle.gif` and
+    `pixel/png/idle-1.png`
+  - `mascot-3d-pixel.glb`, from `3d/zabuton-mascot-pixel.glb`, shown at the
+    top of the page with [`<model-viewer>`](https://modelviewer.dev/)
+    loaded from jsDelivr
+  - `mascot-3d-print-<size>.stl` and `.3mf`, from
+    `3d/zabuton-mascot-pixel-<size>.stl` and `.3mf`, linked from the Mascot
+    section for 3D printing
 
 ## Development
 
