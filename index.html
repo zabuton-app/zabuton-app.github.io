@@ -32,9 +32,9 @@
   }
   .wrap { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
   header { text-align: center; margin-bottom: 3rem; }
-  header img.brand {
-    width: 180px; height: 180px; border-radius: 24px;
-    border: 1px solid var(--border);
+  header model-viewer {
+    width: 320px; height: 240px; margin: 0 auto;
+    --poster-color: transparent; cursor: grab;
   }
   h1 { font-size: 2.4rem; margin-top: 1rem; letter-spacing: .02em; }
   h1 .kanji { color: var(--accent); }
@@ -73,7 +73,11 @@
 <body>
 <div class="wrap">
   <header>
-    <img class="brand" src="./assets/zabuton.png" alt="zabuton brand mark: a navy floor cushion under a gold enso circle">
+    <!-- Zoom is off so the mouse wheel keeps scrolling the page. -->
+    <model-viewer id="mascot-model" src="./assets/mascot-3d-pixel.glb"
+      alt="A 3D model of the pixel-art zabuton mascot; drag to turn it around"
+      camera-controls disable-zoom touch-action="pan-y" auto-rotate rotation-per-second="20deg"
+      camera-orbit="-25deg 78deg 2.1m" max-camera-orbit="auto auto 10m" shadow-intensity="0.6" exposure="1.1"></model-viewer>
     <h1><span class="kanji">座布団</span> zabuton</h1>
     <p class="tagline">A series of small, focused desktop apps for Linux, Windows, and macOS.
     Local-first, no cloud, no accounts — free and open source.</p>
@@ -139,6 +143,12 @@
       .then((rel) => { el.textContent = `Latest release: ${rel.tag_name}`; })
       .catch(() => {});
   }
+
+  // Keep the mascot still for reduced motion.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.getElementById("mascot-model").removeAttribute("auto-rotate");
+  }
 </script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
 </body>
 </html>

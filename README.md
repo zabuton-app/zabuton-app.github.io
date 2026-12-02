@@ -14,7 +14,9 @@ site (`/meguri/`, `/kizami/`, …), GitHub repository, and latest release.
   app's `docs/assets/icon.png`), and the mascot (`mascot-idle.gif` and
   `mascot-idle.png`, copied from `pixel/gif/idle.gif` and
   `pixel/png/idle-1.png` in the
-  [mascot](https://github.com/zabuton-app/mascot) repository)
+  [mascot](https://github.com/zabuton-app/mascot) repository), and a voxel 3D model of the
+  pixel-art mascot (`mascot-3d-pixel.glb`), shown at the top of the page with
+  [`<model-viewer>`](https://modelviewer.dev/) loaded from jsDelivr
 
 ## Development
 
